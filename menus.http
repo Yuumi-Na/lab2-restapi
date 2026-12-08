@@ -1,0 +1,55 @@
+@host = http://localhost:3000/v1
+
+### 1. อ่านรายการอาหารทั้งหมดแบบแบ่งหน้า (คาดหวัง 200)
+GET {{host}}/menus?page=1&limit=4
+
+### 2. กรองตามร้านและราคาสูงสุดพร้อมกัน (คาดหวัง 200)
+GET {{host}}/menus?shop=ร้านป้าศรีตามสั่ง&maxPrice=50
+
+### 3. ค้นหาจากชื่ออาหารหรือชื่อร้าน (คาดหวัง 200)
+GET {{host}}/menus/search?q=ป้าศรี
+
+### 4. อ่านรายการอาหารรหัส 1 (คาดหวัง 200)
+GET {{host}}/menus/1
+
+### 5. สร้างรายการอาหารใหม่ (คาดหวัง 201)
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวหมูกระเทียม",
+  "shop": "ร้านป้าศรีตามสั่ง",
+  "category": "rice",
+  "price": 45,
+  "spicyLevel": 1
+}
+
+### 6. แก้ไขราคาและระดับความเผ็ดของรหัส 1 (คาดหวัง 200)
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{
+  "price": 50,
+  "spicyLevel": 4
+}
+
+### 7. ลบรายการอาหารรหัส 11 (คาดหวัง 204 ไม่มี Body)
+DELETE {{host}}/menus/11
+
+### 8. [Error 1] ส่ง maxPrice ติดลบ (คาดหวัง 400)
+GET {{host}}/menus?maxPrice=-10
+
+### 9. [Error 2] สร้างรายการโดยใส่ spicyLevel เกิน 5 (คาดหวัง 400)
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ส้มตำพริก 100 เม็ด",
+  "shop": "ร้านส้มตำแซ่บเวอร์",
+  "category": "rice",
+  "price": 60,
+  "spicyLevel": 10
+}
+
+### 10. [Error 3] เรียกดูเมนูรหัสที่ไม่มีในระบบ (คาดหวัง 404)
+GET {{host}}/menus/99

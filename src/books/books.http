@@ -1,0 +1,80 @@
+@host = http://localhost:3000/v1
+
+### 1. อ่านรายการหน้าแรก หน้าละ 3 รายการ (คาดหวัง 200)
+GET {{host}}/books?page=1&limit=3
+
+### 2. กรองตามหมวดหมู่ programming (คาดหวัง 200)
+GET {{host}}/books?category=programming
+
+### 3. ค้นหาจากคำสำคัญ (คาดหวัง 200)
+GET {{host}}/books/search?q=ฐานข้อมูล
+
+### 4. อ่านหนังสือเล่มที่ 3 (คาดหวัง 200)
+GET {{host}}/books/3
+
+### 5. สร้างรายการใหม่ (คาดหวัง 201 — ได้ id: 11)
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "วิศวกรรมซอฟต์แวร์",
+  "author": "สิรินทร์ ใจงาม",
+  "category": "programming",
+  "price": 440,
+  "year": 2567
+}
+
+### 6. แก้ราคาหนังสือเล่มที่ 3 (คาดหวัง 200)
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{ "price": 350 }
+
+### 7. ลบหนังสือเล่มที่ 11 ที่เพิ่งสร้าง (คาดหวัง 204 และไม่มี Body)
+DELETE {{host}}/books/11
+
+### 8. ลบหนังสือเล่มที่ 1 ตามตารางข้อ 3.6 (คาดหวัง 204 และไม่มี Body)
+DELETE {{host}}/books/1
+
+### 9. [Error] ส่ง page=0 ผิดเงื่อนไข (คาดหวัง 400)
+GET {{host}}/books?page=0
+
+### 10. [Error] ส่ง limit=100 เกินเพดาน 50 (คาดหวัง 400)
+GET {{host}}/books?limit=100
+
+### 11. [Error] ค้นหาโดยไม่ระบุคำค้น q (คาดหวัง 400)
+GET {{host}}/books/search
+
+### 12. [Error] ส่ง id เป็นตัวอักษรแทนตัวเลข (คาดหวัง 400)
+GET {{host}}/books/abc
+
+### 13. [Error] ค้นหาหนังสือรหัส 99 ที่ไม่มีในระบบ (คาดหวัง 404)
+GET {{host}}/books/99
+
+### 14. [Error] เรียกเส้นทางโดยไม่ระบุเวอร์ชัน /v1 (คาดหวัง 404)
+GET http://localhost:3000/books/3
+
+#### 15. [Error] สร้างรายการโดยใส่ข้อมูลผิดประเภท (คาดหวัง 400)
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "ผู้ทดสอบ",
+  "category": "unknown_cat",
+  "price": "แพงมาก",
+  "year": -99
+}
+### 16. [Error] สร้างรายการโดยใส่ข้อมูลผิดประเภท (คาดหวัง 400)
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "หนังสือแทรกแซงรหัส",
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": 300,
+  "year": 2567,
+  "isVerified": true
+}

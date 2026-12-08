@@ -1,0 +1,55 @@
+@host = http://localhost:3000/v1
+
+### 1. อ่านรายการทั้งหมดแบบแบ่งหน้า (คาดหวัง 200)
+GET {{host}}/equipments?page=1&limit=4
+
+### 2. กรองตาม type และ status พร้อมกัน (คาดหวัง 200)
+GET {{host}}/equipments?type=camera&status=available
+
+### 3. ค้นหาจากชื่ออุปกรณ์ ไม่แยกตัวพิมพ์ใหญ่เล็ก (คาดหวัง 200)
+GET {{host}}/equipments/search?q=sony
+
+### 4. อ่านอุปกรณ์รหัส 2 (คาดหวัง 200)
+GET {{host}}/equipments/2
+
+### 5. สร้างรายการอุปกรณ์ใหม่ (คาดหวัง 201)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "Logitech MX Master 3S",
+  "type": "sensor",
+  "status": "available",
+  "pricePerDay": 100,
+  "year": 2567
+}
+
+### 6. แก้ไขสถานะและราคาอุปกรณ์รหัส 2 (คาดหวัง 200)
+PATCH {{host}}/equipments/2
+Content-Type: application/json
+
+{
+  "status": "available",
+  "pricePerDay": 1100
+}
+
+### 7. ลบอุปกรณ์รหัส 11 (คาดหวัง 204 ไม่มี Body)
+DELETE {{host}}/equipments/11
+
+### 8. [Error 1] กรองด้วย type ที่ไม่อยู่ในรายการที่กำหนด (คาดหวัง 400)
+GET {{host}}/equipments?type=tablet
+
+### 9. [Error 2] สร้างรายการโดยใส่ pricePerDay เกิน 5000 (คาดหวัง 400)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "RED Komodo 6K",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 9500,
+  "year": 2567
+}
+
+### 10. [Error 3] เรียกดูอุปกรณ์รหัสที่ไม่มีในระบบ (คาดหวัง 404)
+GET {{host}}/equipments/99
