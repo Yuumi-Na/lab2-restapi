@@ -53,3 +53,15 @@ Content-Type: application/json
 
 ### 10. [Error 3] เรียกดูเมนูรหัสที่ไม่มีในระบบ (คาดหวัง 404)
 GET {{host}}/menus/99
+
+### 11. [Error 4] สร้างเมนูโดยส่ง shop ที่ไม่ใช่ข้อความ (คาดหวัง 400)
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวหมูกระเทียม",
+  "shop": 123,
+  "category": "rice",
+  "price": 45,
+  "spicyLevel": 1
+}

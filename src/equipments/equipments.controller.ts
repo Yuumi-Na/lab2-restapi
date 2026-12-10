@@ -55,7 +55,7 @@ export class EquipmentsController {
 
   @Post()
   create(@Body() dto: CreateEquipmentDto) {
-    if (!dto.name || dto.name.length < 1 || dto.name.length > 120) {
+    if (typeof dto.name !== 'string' || dto.name.length < 1 || dto.name.length > 120) {
       throw new BadRequestException('name ต้องยาว 1 ถึง 120 ตัวอักษร');
     }
     if (!TYPES.includes(dto.type)) {
@@ -76,7 +76,7 @@ export class EquipmentsController {
 
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateEquipmentDto) {
-    if (dto.name !== undefined && (dto.name.length < 1 || dto.name.length > 120)) {
+    if (dto.name !== undefined && (typeof dto.name !== 'string' || dto.name.length < 1 || dto.name.length > 120)) {
       throw new BadRequestException('name ต้องยาว 1 ถึง 120 ตัวอักษร');
     }
     if (dto.type !== undefined && !TYPES.includes(dto.type)) {

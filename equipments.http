@@ -53,3 +53,15 @@ Content-Type: application/json
 
 ### 10. [Error 3] เรียกดูอุปกรณ์รหัสที่ไม่มีในระบบ (คาดหวัง 404)
 GET {{host}}/equipments/99
+
+### 11. [Error 4] สร้างอุปกรณ์โดยส่ง name ที่ไม่ใช่ข้อความ (คาดหวัง 400)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": 123,
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 100,
+  "year": 2567
+}

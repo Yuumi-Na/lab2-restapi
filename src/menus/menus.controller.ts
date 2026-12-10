@@ -55,10 +55,10 @@ export class MenusController {
 
   @Post()
   create(@Body() dto: CreateMenuDto) {
-    if (!dto.name || dto.name.length < 1 || dto.name.length > 120) {
+    if (typeof dto.name !== 'string' || dto.name.length < 1 || dto.name.length > 120) {
       throw new BadRequestException('name ต้องยาว 1 ถึง 120 ตัวอักษร');
     }
-    if (!dto.shop || dto.shop.length < 1 || dto.shop.length > 60) {
+    if (typeof dto.shop !== 'string' || dto.shop.length < 1 || dto.shop.length > 60) {
       throw new BadRequestException('shop ต้องยาว 1 ถึง 60 ตัวอักษร');
     }
     if (!CATEGORIES.includes(dto.category)) {
@@ -76,10 +76,10 @@ export class MenusController {
 
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateMenuDto) {
-    if (dto.name !== undefined && (dto.name.length < 1 || dto.name.length > 120)) {
+    if (dto.name !== undefined && (typeof dto.name !== 'string' || dto.name.length < 1 || dto.name.length > 120)) {
       throw new BadRequestException('name ต้องยาว 1 ถึง 120 ตัวอักษร');
     }
-    if (dto.shop !== undefined && (dto.shop.length < 1 || dto.shop.length > 60)) {
+    if (dto.shop !== undefined && (typeof dto.shop !== 'string' || dto.shop.length < 1 || dto.shop.length > 60)) {
       throw new BadRequestException('shop ต้องยาว 1 ถึง 60 ตัวอักษร');
     }
     if (dto.category !== undefined && !CATEGORIES.includes(dto.category)) {
